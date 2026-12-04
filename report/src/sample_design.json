@@ -1,0 +1,200 @@
+{
+ "L_m": 0.2,
+ "h_mm": 0.3866415585265824,
+ "eps_allow": 0.0049382716049382715,
+ "eps_task": 0.0039506172839506165,
+ "EI": 0.013004932917705077,
+ "F0": 0.32512332294262686,
+ "m_eq": 0.16256166147131343,
+ "I_eq": 0.0005852219812967284,
+ "m_arm": 0.0071915329885944325,
+ "f1": 1.618971187930565,
+ "tip_th_mm": 0.052495714285714305,
+ "kappa_task_L": 4.087110862066323,
+ "kappa_d_L": 5.1088885775829045,
+ "T_task": 8.22149782527658,
+ "T_N": 2.6730006925195022,
+ "tendon_load_pct": 0.6302537379296864,
+ "tendon_stretch_pct": 0.01688179655168803,
+ "tendon_d_strength_mm": 0.041251485941843996,
+ "pose_EA_mm": 0.03376359310337606,
+ "err_tasks": [
+  0.00043826148000780993,
+  0.002698508133509111
+ ],
+ "err_f8": [
+  0.001288067024863246,
+  0.0035239280163826044
+ ],
+ "err_sofa": 0.003020857675675589,
+ "err_stiff": [
+  0.03666111584292246,
+  0.0424112557367369
+ ],
+ "psi_max_deg": 0.3483658705853476,
+ "v_peak": 1.2959069696057897,
+ "err_fast": 0.0052300913237176,
+ "push_slope": 0.03617336811092729,
+ "k_tendon": 2.6389378290154255,
+ "k_strips": 0.009633283642744501,
+ "t_brake": 0.25918139392115797,
+ "d_brake": 0.03358749747745723,
+ "v_catch": 0.25918139392115797,
+ "rows": [
+  [
+   "Design",
+   null,
+   null
+  ],
+  [
+   "Arm length",
+   "3 L",
+   "0.6 m"
+  ],
+  [
+   "Hole offsets d~k~",
+   "0.15, 0.20, 0.25 L",
+   "30, 40, 50 mm"
+  ],
+  [
+   "Backbone",
+   "Two strips, B~i~ = 1",
+   "Unidirectional CFRP, two strips 10 mm × 0.39 mm"
+  ],
+  [
+   "Bending stiffness EI₀",
+   "1",
+   "13.0 × 10^−3^ N m²"
+  ],
+  [
+   "Tendons",
+   "Inextensible, one per side",
+   "Kevlar 49, 0.3 mm; two strands per tendon, in rows at ±20 mm, on one drum"
+  ],
+  [
+   "Scales",
+   null,
+   null
+  ],
+  [
+   "Force unit EI₀/L²",
+   "1",
+   "0.325 N"
+  ],
+  [
+   "Payload mass *m* (dynamics in seconds as simulated)",
+   "0.1",
+   "163 g"
+  ],
+  [
+   "Payload rotational inertia *I*",
+   "0.009",
+   "5.9 × 10^−4^ kg m²"
+  ],
+  [
+   "Arm mass",
+   "Neglected",
+   "7.2 g (0.04 of the payload)"
+  ],
+  [
+   "Performance from the console runs",
+   null,
+   null
+  ],
+  [
+   "Area where the payload can be held",
+   "13.5 L²",
+   "0.54 m²"
+  ],
+  [
+   "of which open-loop unstable everywhere",
+   "3.9 L²",
+   "0.16 m²"
+  ],
+  [
+   "Mean tracking error, seven tasks",
+   "0.44–2.7 × 10^−3^ L",
+   "0.09–0.54 mm"
+  ],
+  [
+   "Figure-eight error, mean / maximum",
+   "1.29 / 3.52 × 10^−3^ L",
+   "0.26 / 0.70 mm"
+  ],
+  [
+   "Figure-eight on SOFA beams, mean",
+   "3.0 × 10^−3^ L",
+   "0.60 mm"
+  ],
+  [
+   "Figure-eight, robot 10% stiffer than model, mean (PD, PID)",
+   "37, 42 × 10^−3^ L",
+   "7.3, 8.5 mm"
+  ],
+  [
+   "Payload angle error, maximum",
+   "0.35°",
+   "0.35°"
+  ],
+  [
+   "Fastest lap: peak speed, mean error",
+   "1.30 L s^−1^, 5.2 × 10^−3^ L",
+   "0.26 m s^−1^, 1.0 mm"
+  ],
+  [
+   "Largest tendon tension in the tasks",
+   "8.2",
+   "2.67 N"
+  ],
+  [
+   "Peak error per 0.05 s push, linear up to 1.2 (0.39 N)",
+   "0.036 L per unit",
+   "22 mm per N"
+  ],
+  [
+   "Braking a caught object as heavy as the catcher from the fastest speed (estimate)",
+   "–",
+   "0.26 s over 34 mm at 0.33 N"
+  ],
+  [
+   "Margins",
+   null,
+   null
+  ],
+  [
+   "Backbone strain at the largest task curvature (κL = 4.1)",
+   "*κh*/2",
+   "0.40% (allowable 0.49%)"
+  ],
+  [
+   "Strand load at the largest tension",
+   "–",
+   "0.6% of strength"
+  ],
+  [
+   "Strand stretch at the largest tension",
+   "0 (assumed)",
+   "0.017%"
+  ],
+  [
+   "Pose error if tendon stiffness is known to ±10%",
+   "–",
+   "0.03 mm"
+  ],
+  [
+   "Tip drift, one face in sunlight",
+   "0.26 × 10^−3^ L",
+   "0.05 mm"
+  ],
+  [
+   "First bending frequency, arm without payload",
+   "–",
+   "1.6 Hz"
+  ],
+  [
+   "Twist stiffness from the two tendon rows, segment bent 60° (estimate)",
+   "–",
+   "2.6 N m rad^−1^ per tendon (strips alone 0.010)"
+  ]
+ ]
+}

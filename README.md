@@ -5,6 +5,47 @@ n-segment elastica arm whose tendons run as straight strings between disks. This
 separate from `~/elastica` (the clamped-elastica solution space), whose solver and data it
 will reuse.
 
+## Final report in Word, Nature style (2026-11-25)
+
+```bash
+console/run.sh                              # the runs go through the console's API
+python report/src/submit_runs.py            # 87 runs -> report/src/manifest.json (~3 min, 8 workers)
+python report/src/margins.py; python report/src/sample_design.py
+for f in $(seq 1 10); do python report/src/fig$f.py; done; python report/src/ed_console.py
+python report/build/build_docx.py           # -> report/bowstring_arm_report.docx (pandoc)
+```
+
+- **Document:** `report/bowstring_arm_report.docx`, 32 pages (body 10 pt, 1.15 line spacing, no line numbers): main text, Methods, Discussion
+  (placed after Methods, as the author arranged it), Extended Data, Supplementary Discussion; 10 figures, each placed by
+  its text (the arm figure split into Fig. 1, use and anatomy, and Fig. 2, section, chord and disk free body); sources in `report/src_md/`, figures (PDF + 600 dpi PNG) in
+  `report/figures/`, figure style after `natrev-artworkguide_PS.pdf` (Arial 8 pt, 180 mm).
+- **Font:** the text is set in "Harding Text Web Regular" by name. The font is not embedded: its
+  licence string says web use only. Install the TTF from the font zip to see it in Word.
+- **New findings from the runs** (figure-eight unless stated, means in 10⁻³ L):
+  - Robot 10% stiffer than the model: PD 37, PID 42 with IMU + encoders, but PID 15 with perfect
+    state. The encoder pose fix assumes the model stiffness, so the estimate is biased by 44–51;
+    PID drives the *estimate* to the reference (control error 76 → 18). The estimator is the
+    binding constraint.
+  - Pushes: 2 s after a push PID still has 20% of the peak error, PD under 3% (integrator
+    unwinding at 1 rad/s). Above a push of 1.2 the tension correction hits its cap (T = 8.4).
+  - Feedback bandwidth (10% stiffer robot, PD): lost at ωn = 2; 135 at 3, 37 at 5, 13 at 8, 23 at 10.
+  - Consumer MEMS IMU alone loses the payload at 5.8 s; tactical alone 30; with encoders 17 / 1.9.
+- **Margins along the tasks** (`report/src/margins.py`): payload open-loop unstable 75–100% of every
+  fixed-angle task (29% on the free-angle circle); λmin(H_II) ≥ 2.8; peak κL 4.1 (segment 2);
+  largest bend 140°; tendon wrap at the holes 99–142°, so friction μ = 0.1 would cost 16–22% of
+  tension (not modelled anywhere).
+- **Sample design** (`report/src/sample_design.py`; the ten-material screening was dropped from the
+  report on request): L = 0.2 m, two unidirectional CFRP strips 10 mm × 0.39 mm (strain limit at
+  κd L = 5.1, fatigue / 1.5), 4 mm gap; each tendon two Kevlar 49 strands 0.3 mm, in rows at ±20 mm
+  above and below the strips, wound on one drum (same planar mechanics; out-of-plane moments cancel;
+  twist resisted, about 2.6 N m/rad per tendon at a 60° bend against 0.01 for the strips). Force unit
+  0.325 N, payload 163 g for the simulated time scale, arm 7.2 g. Mean errors 0.09–0.54 mm (tasks),
+  0.60 mm on SOFA beams, 7.3–8.5 mm with a 10% stiffer robot; tension ≤ 2.67 N (0.6% of strand
+  strength); strain 0.40% of 0.49% allowed. Force ∝ κd⁻³, so the tasks' tight curls are the
+  binding constraint. Fig. 9 (`fig9.py`, a small depth-sorted 3D renderer) illustrates the build,
+  a roll joint about the base axis (cylindrical workspace x, ρ, φ) and catching a drifting object;
+  neither the roll joint nor catching is simulated (braking estimate 0.26 s over 34 mm).
+
 ## Text trial: the tip writes ME246 and underlines it, aiming a laser (2026-11-23)
 
 Console trajectory **text** (`traj.preset = "text"`, `bowstring/experiment.py`). Closed loop on the

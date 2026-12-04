@@ -61,7 +61,9 @@ what a machine needs. The Till et al. PDF is also left out, since the repo is pu
 - **Units are non-dimensional:** lengths in segment lengths L, bending stiffness in EI₀, forces in
   EI₀/L². Time stays in seconds, because the massless arm has no time scale of its own.
 - **A tendon crossing the backbone is physical by construction.** The backbone is two stacked
-  strips with a gap, and the tendons pass between them. Do not flag rod–tendon "contact" as
+  strips with a gap, and the tendons pass between them (in the report's sample design, from
+  2026-11-25, each tendon is two strands in rows above and below the strips, which also clears the
+  backbone; the planar model is unchanged). Do not flag rod–tendon "contact" as
   invalid. The README section on contact limits is marked superseded. Coinciding holes, at
   segment bends near 173°, are still a model singularity.
 - **Speed:** the model plant is stepped implicitly (BDF-α, Till et al. 2019, the PDF in the root),

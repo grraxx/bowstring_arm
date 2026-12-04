@@ -13,3 +13,6 @@ till-et-al-2019-*.pdf
 # Windows download markers and archives
 *:Zone.Identifier
 *.zip
+
+# Third-party style guide (public repo)
+natrev-artworkguide_PS.pdf
